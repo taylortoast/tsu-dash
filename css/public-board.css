@@ -1,0 +1,121 @@
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.9rem;
+  padding: 0.9rem;
+  min-height: 0;
+}
+
+.section-column {
+  background: rgba(30, 41, 59, 0.18);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: grid;
+  grid-template-rows: 3rem 1fr;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.section-title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.85rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.55rem;
+}
+
+.card-window {
+  overflow: hidden;
+  min-height: 0;
+  position: relative;
+  padding-top: 0.75rem;
+}
+
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.card-stack.scrolling {
+  animation: scrollCards 28s linear infinite;
+}
+
+.card-window:hover .scrolling {
+  animation-play-state: paused;
+}
+
+@keyframes scrollCards {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+.info-card,
+.preview-card {
+  min-height: 220px;
+  background: rgba(17, 24, 39, 0.74);
+  border: 3px solid rgba(148, 163, 184, 0.34);
+  border-radius: 8px;
+  padding: 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.info-card.due-soon,
+.preview-card.due-soon {
+  border-color: var(--soon);
+}
+
+.info-card p,
+.preview-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.stacked-field {
+  margin: 0;
+}
+
+.stacked-field .label {
+  margin-bottom: 0.15rem;
+}
+
+.stacked-field .field-text {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.desc .field-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.update .field-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (max-width: 1200px) {
+  .board-body {
+    height: auto;
+    overflow: auto;
+  }
+
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+}

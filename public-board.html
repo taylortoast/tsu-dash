@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TSU Project Dashboard Public Board</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/public-board-backgrounds.css">
+  <link rel="stylesheet" href="css/public-board.css">
+</head>
+<body class="board-body">
+  <div class="board-bg" aria-hidden="true">
+    <div class="board-bg-layer" data-bg-layer></div>
+    <div class="board-bg-layer" data-bg-layer></div>
+  </div>
+  <header class="board-header">
+    <div class="brand-lockup">
+      <img class="brand-logo" data-logo src="source_docs/images/logo.png" alt="81 TRSS logo">
+      <h1>81 TRSS/TSU Dashboard</h1>
+    </div>
+    <div id="clock" class="clock">Loading time...</div>
+  </header>
+  <main class="board-grid" data-board></main>
+  <footer class="board-footer">
+    <span>Created by TSUI - information refreshed weekly by each section</span>
+    <span class="realtime-status" data-realtime-status>Realtime connecting</span>
+  </footer>
+  <script src="js/api.js"></script>
+  <script src="js/dates.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/board-backgrounds.js"></script>
+  <script src="js/public-board.js"></script>
+</body>
+</html>
